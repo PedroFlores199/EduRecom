@@ -1,0 +1,31 @@
+course_id,course_name,topic,level
+C001,Python 1,Python,Avanzado
+C002,Python 2,Python,Basico
+C003,Python 3,Python,Basico
+C004,Automatizacion Python,Python,Avanzado
+C005,APIs con Python,Python,Intermedio
+C006,Datos 1,Datos,Basico
+C007,Datos 2,Datos,Basico
+C008,SQL Analitico,Datos,Basico
+C009,Pandas Aplicado,Datos,Avanzado
+C010,Visualizacion de Datos,Datos,Basico
+C011,IA 1,IA,Avanzado
+C012,IA 2,IA,Avanzado
+C013,IA 3,IA,Avanzado
+C014,Modelos Predictivos,IA,Basico
+C015,NLP Basico,IA,Avanzado
+C016,Cloud 1,Cloud,Intermedio
+C017,Cloud 2,Cloud,Basico
+C018,AWS Fundamentos,Cloud,Basico
+C019,Docker y Despliegue,Cloud,Basico
+C020,MLOps Basico,Cloud,Basico
+C021,Web 1,Web,Basico
+C022,Web 2,Web,Avanzado
+C023,FastAPI Practico,Web,Avanzado
+C024,Frontend Basico,Web,Basico
+C025,Dashboards Web,Web,Avanzado
+C026,Negocio 1,Negocio,Basico
+C027,Negocio 2,Negocio,Avanzado
+C028,Producto Digital,Negocio,Avanzado
+C029,Analitica de Negocio,Negocio,Avanzado
+C030,Liderazgo Tech,Negocio,Avanzado
