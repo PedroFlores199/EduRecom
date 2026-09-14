@@ -3,3 +3,11 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 *.pyc
+
+# IDE
+.idea/
+.vscode/
+
+# Entregables
+*.zip
+*.pdf
