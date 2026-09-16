@@ -1,73 +1,73 @@
-# EduRecom — Recomendador híbrido de cursos online
+# EduRecom — Hybrid online course recommender
 
-Sistema de recomendación para una plataforma de cursos: agrupa a los usuarios por
-comportamiento, busca a los más parecidos dentro de cada grupo y combina lo que
-han hecho ellos con los intereses del propio usuario para proponerle los siguientes
-cursos. Se sirve por API REST y tiene una interfaz mínima para probarlo.
+Recommender system for a course platform: it groups users by behavior, looks for the
+most similar ones inside each group, and combines what they did with the user's own
+interests to suggest their next courses. It is served over a REST API and has a
+minimal interface for trying it out.
 
-Proyecto del **Curso de Especialización en Inteligencia Artificial y Big Data**
-(módulo de Sistemas de Aprendizaje Automático).
+Project from the **Specialization Course in Artificial Intelligence and Big Data**
+(Machine Learning Systems module).
 
-## Cómo recomienda
+## How it recommends
 
 ```mermaid
 flowchart LR
-    E["events.csv<br/>(sesiones, progreso, rating)"] --> F["Features por usuario<br/>+ afinidad por tema"]
-    F --> K["KMeans<br/>k elegido por silhouette"]
-    F --> S["Similitud coseno<br/>entre usuarios"]
-    K --> N["Vecinos: los 15 más<br/>parecidos del mismo cluster"]
+    E["events.csv<br/>(sessions, progress, rating)"] --> F["Per-user features<br/>+ topic affinity"]
+    F --> K["KMeans<br/>k chosen by silhouette"]
+    F --> S["Cosine similarity<br/>between users"]
+    K --> N["Neighbors: the 15 most<br/>similar in the same cluster"]
     S --> N
-    N --> H["Puntuación híbrida"]
-    T["Afinidad por tema"] --> H
-    P["Popularidad"] --> H
-    H --> R["Top 5 cursos<br/>no vistos"]
+    N --> H["Hybrid score"]
+    T["Topic affinity"] --> H
+    P["Popularity"] --> H
+    H --> R["Top 5 courses<br/>not taken yet"]
 ```
 
-La puntuación de cada curso candidato es una mezcla de tres señales:
+The score of each candidate course is a mix of three signals:
 
-| Señal | Peso | Qué mide |
+| Signal | Weight | What it measures |
 |---|---|---|
-| Filtrado colaborativo | 0,55 | Cuántos vecinos (ponderados por similitud) han hecho ese curso |
-| Afinidad por tema | 0,35 | Progreso medio del usuario en el tema del curso |
-| Popularidad | 0,10 | Cuántos usuarios distintos lo han cursado |
+| Collaborative filtering | 0.55 | How many neighbors (weighted by similarity) took that course |
+| Topic affinity | 0.35 | The user's average progress in the course's topic |
+| Popularity | 0.10 | How many distinct users took it |
 
-Los cursos que el usuario ya ha visto quedan fuera.
+Courses the user has already taken are left out.
 
-## Decisiones técnicas
+## Technical decisions
 
-- **El número de clusters no está fijado a mano.** Se prueban de 2 a 6 y se queda el
-  que mejor *silhouette* da. Con los datos de demo suele salir 3.
-- **Vecinos solo dentro del cluster.** La similitud coseno se calcula entre todos, pero
-  los vecinos se buscan dentro del grupo del usuario: evita que un perfil de "Datos e IA"
-  reciba recomendaciones de alguien de "Negocio" solo porque coinciden en un curso.
-- **Los clusters tienen nombre.** Se bautizan según sus dos temas dominantes
-  (*Datos e IA*, *Cloud y Web*, *Negocio guiado*) para que la API devuelva algo legible.
-- **Normalización MinMax** antes de agrupar, para que "minutos totales" no pese más que
-  "cursos completados" solo por su escala.
+- **The number of clusters is not set by hand.** It tries 2 to 6 and keeps the one with
+  the best *silhouette*. With the demo data it usually comes out as 3.
+- **Neighbors only within the cluster.** Cosine similarity is computed across everyone, but
+  neighbors are looked for only inside the user's own group: it keeps a "Datos e IA" profile from
+  getting recommendations from someone in "Negocio" just because they share one course.
+- **Clusters have names.** They are named after their two dominant topics
+  (*Datos e IA*, *Cloud y Web*, *Negocio guiado*) so the API returns something readable.
+- **MinMax normalization** before clustering, so that "total minutes" does not weigh more
+  than "completed courses" just because of its scale.
 
-## Ficheros
+## Files
 
-| Fichero | Qué hace |
+| File | What it does |
 |---|---|
-| `generate_demo_data.py` | Genera catálogo y eventos sintéticos con tres perfiles de usuario diferenciados |
-| `predictive_model.py` | Features, clustering, similitud y lógica de recomendación |
+| `generate_demo_data.py` | Generates a synthetic catalog and synthetic events with three distinct user profiles |
+| `predictive_model.py` | Features, clustering, similarity and recommendation logic |
 | `api.py` | FastAPI: `/users`, `/recommend/{user_id}`, `/health` |
-| `ui.py` | Interfaz en Streamlit que consume la API |
-| `data/` | Datos de demo ya generados, para arrancar sin pasos previos |
+| `ui.py` | Streamlit interface that consumes the API |
+| `data/` | Demo data already generated, so you can start without any previous steps |
 
-## Ejecución
+## Running
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-# Opcional: regenerar los datos de demo
+# Optional: regenerate the demo data
 python generate_demo_data.py
 
-# Probar el modelo por consola
+# Try the model from the console
 python predictive_model.py
 
-# API (entrena al arrancar) y UI
+# API (trains on startup) and UI
 uvicorn api:app --port 8001
 streamlit run ui.py
 ```
@@ -78,4 +78,4 @@ curl http://127.0.0.1:8001/recommend/U064
 
 ## Stack
 
-Python · pandas · scikit-learn (KMeans, similitud coseno) · FastAPI · Streamlit
+Python · pandas · scikit-learn (KMeans, cosine similarity) · FastAPI · Streamlit
